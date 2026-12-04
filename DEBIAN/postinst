@@ -111,7 +111,27 @@ if test "${STATUS}" = "install"; then
 	# append the lines
 	#/usr/local/bin/stedit.pl -f /boot/firmware/config.txt -i $'/\[all\]/# overclocking\n# arm_freq=2800\n# gpu_freq=1000\n# over_voltage_delta=5000\n# maintain clock max\n# force_turbo=1\n\n# fan stuff\n# dtparam=fan_temp0=35000\n# dtparam=fan_temp0_hyst=5000\ndtparam=fan_temp0_speed=210/a' -o -w
 
-	sed -i -e '$a\\n# overclocking\n# arm_freq=2800\n# gpu_freq=1000\n# over_voltage_delta=5000\n# maintain clock max\n# force_turbo=1\n\n# fan stuff\n# temp is 1000 x celsius\ndtparam=fan_temp0=35000\ndtparam=fan_temp0_hyst=5000\n# speed from 8 to 240\ndtparam=fan_temp0_speed=210\n' /boot/firmware/config.txt
+	sed -i -e '$a\\n# overclocking\n \
+			# arm_freq=2800\n \
+			# gpu_freq=1000\n \
+			# over_voltage_delta=5000\n \
+			# maintain clock max\n \
+			# force_turbo=1\n\n \
+			# fan stuff\n \
+			# temp is 1000 x celsius\n \
+			# speed from 8 to 25\n \
+			dtparam=fan_temp0=28000\n \
+			dtparam=fan_temp0_hyst=3000\n \
+			dtparam=fan_temp0_speed=80\n \
+			dtparam=fan_temp1=33000\n \
+			dtparam=fan_temp1_hyst=4000\n \
+			dtparam=fan_temp1_speed=130\n \
+			dtparam=fan_temp2=40000\n \
+			dtparam=fan_temp2_hyst=3000\n \
+			dtparam=fan_temp2_speed=175\n \
+			dtparam=fan_temp3=50000\n \
+			dtparam=fan_temp3_hyst=3000\n \
+			dtparam=fan_temp3_speed=250\n' /boot/firmware/config.txt
 	#########################################################################
 	# edit /etc/samba/smb.conf
 	#########################################################################
