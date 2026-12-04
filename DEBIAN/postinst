@@ -4,7 +4,7 @@
 ##################################################
 
 ##################################################
-# function to edit config.txt
+# function to edit /boot/firmware/config.txt
 # fan stuff and overclocking are appended to the file
 # /boot/firmware/config.txt
 # before appending it is deleted so there are not
@@ -16,17 +16,17 @@ function editconfig() {
 	# only edit /boot/firmware/config.txt if it exists
 	if test -f "/boot/firmware/config.txt"; then
 		# delete from the stanza to the end stanza
-		sed -i -e '/^# edited by configdatarpi:postinst/,/^# end of edit by configdatarpi:postinst/ d' "/boot/firmware/config.sys"
+		sed -i -e '/^# edited by configdatarpi:postinst/,/^# end of edit by configdatarpi:postinst/ d' "/boot/firmware/config.txt"
 
 		# append the stanza and overclocking and fan stuff
-		sed -i -e 'a\# edited by configdatarpi:postinst\
-# overclocking\n \
+		sed -i -e '$a\# edited by configdatarpi:postinst\
+\n# overclocking\
 # arm_freq=2800\
 # gpu_freq=1000\
 # over_voltage_delta=5000\
 # maintain clock max\
-# force_turbo=1\n\n\
-# fan stuff\n \
+# force_turbo=1\
+\n# fan stuff\
 # temp is 1000 x celsius\
 # speed from 8 to 25\
 dtparam=fan_temp0=28000\
@@ -41,30 +41,30 @@ dtparam=fan_temp2_speed=175\
 dtparam=fan_temp3=50000\
 dtparam=fan_temp3_hyst=3000\
 dtparam=fan_temp3_speed=250\
-### end of fan and overclocking stuff\n\n' "/boot/firmware/config.txt"
+### end of fan and overclocking stuff' "/boot/firmware/config.txt"
 
 		# append other stuff before the closing stanza
 		# disable overscan to remove border in x windows
 		# uncomment it if it is commented out
-		#/usr/local/bin/stedit.pl -s $'/^#disable_overscan=1/disable_overscan=1/' /boot/firmware/config.txt
+		#/usr/local/bin/stedit.pl -s $'/^#disable_overscan=1/disable_overscan=1/' "/boot/firmware/config.txt"
 
-		sed -i -e 's/^#disable_overscan=1/disable_overscan=1/' /boot/firmware/config.txt
+		sed -i -e 's/^#disable_overscan=1/disable_overscan=1/' "/boot/firmware/config.txt"
 
 		# add wifi disable and bt disable as comments
 		# in case they are needed later
 		# delete all lines that disable wifi
 		#sed -i -e '/disable.*wifi/d' \
 		#	   -e '/disable.*blue/d' \
-		#	   -e '/disable-bt/d' /boot/firmware/config.txt
+		#	   -e '/disable-bt/d' /boot/firmware/"config.txt"
 
 		# setup hdmi 4k
-		sed -i -e '/hdmi_enable_4kp60/d' /boot/firmware/config.txt
-		sed -i -e '$a\hdmi_enable_4kp60=1' /boot/firmware/config.txt
+		sed -i -e '/hdmi_enable_4kp60/d' "/boot/firmware/config.txt"
+		sed -i -e '$a\\nhdmi_enable_4kp60=1' "/boot/firmware/config.txt"
 
 		# now write the end stanza for the edit
-		sed -i -e 'a\# end of edit by configdatarpi:postinst\n\n' /boot/firmware/config.txt
+		sed -i -e '$a\# end of edit by configdatarpi:postinst' "/boot/firmware/config.txt"
 	else
-		echo "/boot/firmware/config.sys not found"
+		echo "/boot/firmware/config.txt not found"
 	fi
 	return 0
 }
@@ -166,7 +166,7 @@ elif test "${STATUS}" = "upgrade"; then
 	# /home/robert/config.tar.xz must be extracted
 	# prompt for overwrite of config.tar.xz
 	cd /home/robert
-	read -p "Do you want to overwrite values in .config and .local with defaults and edit /boot/firmware/config.sys? : answer(no/yes) default no: " -t 20 ANSWER
+	read -p "Do you want to overwrite values in .config and .local with defaults and edit /boot/firmware/config.txt? : answer(no/yes) default no: " -t 20 ANSWER
 
 	if test "${ANSWER}" = "yes"; then
 		sudo -u robert tar --overwrite --xz -xvf config.tar.xz

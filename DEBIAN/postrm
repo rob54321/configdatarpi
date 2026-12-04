@@ -25,4 +25,4 @@ rm -rf .mozilla .config/ubuntu-mate .config/geany .config/dconf .config/gh .conf
 
 # remove edits from /boot/firmware/config.txt
 # delete all lines appended between the two stanzas.
-sed -i -e '/^# edited by configdatarpi:postinst/,/^# end of edit by configdatarpi:postinst/ d' "/boot/firmware/config.sys"
+sed -i -e '/^# edited by configdatarpi:postinst/,/^# end of edit by configdatarpi:postinst/ d' "/boot/firmware/config.txt"
