@@ -6,7 +6,7 @@
 # called with parameters remove or purge.
 # only execute this script for removal
 # when a purge is done, called with remove then with purge
-test "$1" = "remove" || exit 0;
+test "$1" = "remove" || exit 0
 
 # console-setup is restored from the backup console-setup.bak
 # if the backup exists, restore it
@@ -23,3 +23,6 @@ setupcon --save
 cd /home/robert
 rm -rf .mozilla .config/ubuntu-mate .config/geany .config/dconf .config/gh .config/rclone .gitconfig .git-credentials
 
+# remove edits from /boot/firmware/config.txt
+# delete all lines appended between the two stanzas.
+sed -i -e '/^# edited by configdatarpi:postinst/,/^# end of edit by configdatarpi:postinst/ d' "/boot/firmware/config.sys"
