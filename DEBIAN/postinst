@@ -156,8 +156,15 @@ if test "${STATUS}" = "install"; then
 	# set the samba password to same as robert
 	echo " Enter the password for samba, same as for robert"
 	smbpasswd -L -a robert
+
+	# install bash-language-server
+	npm install -g "bash-language-server"
+
 elif test "${STATUS}" = "upgrade"; then
 	# this is for upgrading
+
+	# update bash-language-server
+	npm update -g "bash-language-server"
 
 	# this code is run for upgrade
 	# /home/robert/config.tar.xz is archived because
@@ -181,8 +188,5 @@ rm -vf /home/robert/config.tar.xz
 # rem build and xtract
 rm -vf /home/robert/build
 rm -vf /home/robert/xtract
-
-# install bash-language-server
-npm install -g "bash-language-server"
 
 exit 0
