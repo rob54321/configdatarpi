@@ -184,4 +184,5 @@ rm -vf /home/robert/xtract
 
 # install bash-language-server
 npm install -g "bash-language-server"
+
 exit 0
