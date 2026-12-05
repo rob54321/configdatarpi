@@ -12,6 +12,7 @@
 # parameters passed : none
 # always returns success
 ###################################################
+
 function editconfig() {
 	# only edit /boot/firmware/config.txt if it exists
 	if test -f "/boot/firmware/config.txt"; then
@@ -181,4 +182,6 @@ rm -vf /home/robert/config.tar.xz
 rm -vf /home/robert/build
 rm -vf /home/robert/xtract
 
+# install bash-language-server
+npm install -g "bash-language-server"
 exit 0
