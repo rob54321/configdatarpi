@@ -1,5 +1,5 @@
 Package: configdatarpi
-Version: 1.5.1
+Version: 1.5.2
 Architecture: arm64
 Maintainer: Robert Key robertkey021@gmail.com
 Section: myown
@@ -18,6 +18,21 @@ Depends: samba,
 	git-man,
 	subversion,
 	mtools,
+	kdiff3,
+	kompare,
+	default-jdk,
+	default-jdk-doc,
+	openjdk-17-jdk,
+	perlnavigator,
+	npm,
+	kate,
+	color-picker,
+	code,
+	libsecret-tools,
+	clone-git-pkgs,
+	konsole,
+	perl-doc,
+	perl-tk,
 	dosfstools
 Priority: optional
 Description: Rpi config data for git, rclone, gh, geany, bash-aliases etc.

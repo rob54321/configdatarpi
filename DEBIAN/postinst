@@ -29,17 +29,17 @@ function editconfig() {
 \n# fan stuff\
 # temp is 1000 x celsius\
 # speed from 8 to 25\
-dtparam=fan_temp0=28000\
-dtparam=fan_temp0_hyst=3000\
-dtparam=fan_temp0_speed=80\
-dtparam=fan_temp1=33000\
-dtparam=fan_temp1_hyst=4000\
-dtparam=fan_temp1_speed=130\
-dtparam=fan_temp2=40000\
+dtparam=fan_temp0=35000\
+dtparam=fan_temp0_hyst=5000\
+dtparam=fan_temp0_speed=100\
+dtparam=fan_temp1=41000\
+dtparam=fan_temp1_hyst=5000\
+dtparam=fan_temp1_speed=140\
+dtparam=fan_temp2=45000\
 dtparam=fan_temp2_hyst=3000\
 dtparam=fan_temp2_speed=175\
 dtparam=fan_temp3=50000\
-dtparam=fan_temp3_hyst=3000\
+dtparam=fan_temp3_hyst=4000\
 dtparam=fan_temp3_speed=250\
 ### end of fan and overclocking stuff' "/boot/firmware/config.txt"
 
