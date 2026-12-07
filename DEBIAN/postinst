@@ -71,17 +71,17 @@ dtparam=fan_temp3_speed=250\
 }
 
 # this script runs for install and upgrade
+# postinstall sets mode of /etc/sudoers.d/robert
+# to -r-r-----
+chmod 0440 /etc/sudoers.d/robert
+chown root:root /etc/sudoers.d/robert
+
 # get the status from /tmp/configdatarpi-status
 # which was written by preinst
 test -f "/tmp/configdatarpi-status" || exit 1
 STATUS=$(cat /tmp/configdatarpi-status)
 
 if test "${STATUS}" = "install"; then
-
-	# postinstall sets mode of /etc/sudoers.d/robert
-	# to -r-r-----
-	chmod 0440 /etc/sudoers.d/robert
-	chown root:root /etc/sudoers.d/robert
 
 	# xz-utils is required for untarring
 	# this package is installed with dpkg -i configdata
